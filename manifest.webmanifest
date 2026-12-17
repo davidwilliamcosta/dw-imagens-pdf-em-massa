@@ -1,7 +1,7 @@
 {
   "name": "Imagens & PDF em massa",
   "short_name": "Imagens & PDF",
-  "description": "Converta imagens para WebP ou AVIF, gere metadados de SEO, recorte em massa e comprima PDFs, direto no navegador.",
+  "description": "Imagens em WebP e AVIF com SEO, recorte em massa, contraste WCAG, compressão de PDF e áudio do WhatsApp em MP3 ou texto. Tudo no navegador.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

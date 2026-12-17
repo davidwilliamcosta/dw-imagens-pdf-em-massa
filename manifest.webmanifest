@@ -1,7 +1,7 @@
 {
-  "name": "Imagens & PDF em massa",
-  "short_name": "Imagens & PDF",
-  "description": "Imagens em WebP e AVIF com SEO, recorte em massa, contraste WCAG, compressão de PDF e áudio do WhatsApp em MP3 ou texto. Tudo no navegador.",
+  "name": "Ferramentas em massa para sites e lojas virtuais",
+  "short_name": "Ferramentas em massa",
+  "description": "Ferramentas em massa para quem administra sites e lojas virtuais. Converte imagens para WebP e AVIF com SEO pronto, faz recortes, verifica o contraste de cores, comprime PDFs e transforma áudios do WhatsApp em MP3 ou texto. Tudo é processado no próprio navegador, e os arquivos só saem do computador quando as imagens são enviadas para o WordPress.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

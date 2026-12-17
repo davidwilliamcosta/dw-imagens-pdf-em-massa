@@ -1,4 +1,4 @@
-# Imagens & PDF em massa
+# Ferramentas em massa para sites e lojas virtuais
 
 Ferramenta web para tratar imagens e PDFs em lote, **100% no navegador**: nenhum arquivo sai da máquina de quem usa até
 o download do resultado. Não tem backend nem build — é um `index.html` estático com algumas bibliotecas

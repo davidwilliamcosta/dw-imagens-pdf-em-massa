@@ -54,6 +54,18 @@ Compressão em três níveis:
 
 Imagens em CMYK, com máscara de recorte (`/Mask`) ou já em CCITT/JBIG2/JPEG2000 ficam intocadas por segurança.
 
+### Áudio
+Para áudios do WhatsApp (`.opus`/`.ogg`) e outros formatos (`.m4a`, `.mp3`, `.wav`, `.aac`, `.webm`):
+- **Converter para MP3** — LAME (`@breezystack/lamejs`) num Web Worker. Presets Voz (64 kbps mono), Padrão (128 kbps)
+  e Alta (192 kbps), 44,1 kHz. A decodificação usa o `decodeAudioData` do navegador; se ele não abrir Ogg Opus
+  (Safari antigo), entra o `ogg-opus-decoder` (WASM), carregado só nessa hora.
+- **Transcrever** — Whisper via `transformers.js` num Web Worker, com WebGPU quando existe (cai pra WASM se não).
+  O áudio não sai da máquina; só o modelo vem da internet (Hugging Face), na 1ª vez, e fica no Cache Storage do
+  navegador. Duas opções: **Precisa** (padrão, `whisper-small`, ~410 MB) e **Leve** (`whisper-base`, ~140 MB, erra
+  bem mais). Áudios longos são divididos em blocos de 30 s com 5 s de sobreposição; repetições em loop típicas do
+  Whisper ("que ter que ter…") são limpas automaticamente. O texto aparece enquanto transcreve, pode ser editado, e
+  sai como `.txt` ou `.srt` (legenda com tempos). O `.zip` junta os MP3, `.txt` e `.srt`.
+
 ## Estrutura
 
 ```
@@ -62,6 +74,9 @@ manifest.webmanifest    PWA
 icon-*.png              ícones
 .htaccess               MIME de .wasm/.mjs para hospedagem Apache (não usado no nginx)
 vendor/avif/            @jsquash/avif 2.1.1 (encoder WASM) + wrapper/worker próprios
+vendor/audio/           lamejs (MP3), ogg-opus-decoder (reserva p/ Opus) + workers próprios
+  mp3-worker.js         codificação MP3
+  whisper-worker.js     transcrição (importa transformers.js do jsDelivr)
 vendor/pdf/             pdf-lib 1.17.1, pdf.js 4.10.38 + motor de compressão próprio
   compress.js           níveis Baixa/Recomendada (roda no worker)
   content-ops.js        interpretador mínimo de content stream (DPI efetivo)
@@ -115,3 +130,7 @@ sem enviar nada. Servidor, chave e URL podem ser trocados por variáveis (`DEPLO
 | [pdf.js](https://github.com/mozilla/pdf.js) | 4.10.38 | Apache-2.0 (`vendor/pdf/pdfjs/LICENSE`) |
 | [@jsquash/avif](https://github.com/jamsinclair/jSquash) | 2.1.1 | Apache-2.0 (`vendor/avif/LICENSE`) |
 | [JSZip](https://stuk.github.io/jszip/) | 3.10.1 | MIT / GPLv3 (carregado do cdnjs) |
+| [@breezystack/lamejs](https://github.com/breezystack/lamejs) | 1.2.7 | LGPL-3.0 (`vendor/audio/lamejs.LICENSE`, arquivo sem modificações) |
+| [ogg-opus-decoder](https://github.com/eshaz/wasm-audio-decoders) | 1.7.5 | MIT |
+| [transformers.js](https://github.com/huggingface/transformers.js) | 4.3.2 | Apache-2.0 (carregado do jsDelivr) |
+| Modelos [Whisper](https://huggingface.co/onnx-community/whisper-small) (OpenAI, ONNX por onnx-community) | small / base | MIT (baixados do Hugging Face) |

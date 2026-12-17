@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Imagens &amp; PDF em massa — WebP, AVIF, SEO, recorte e compressão</title>
+  <title>Imagens &amp; PDF em massa — WebP, AVIF, SEO, recorte, PDF e áudio do WhatsApp</title>
   <meta name="description"
-    content="Converta imagens para WebP ou AVIF, gere nome de arquivo, title, alt e descrição para SEO, recorte em massa e comprima PDFs, direto no navegador. Nada sai da sua máquina.">
+    content="Converta imagens para WebP ou AVIF, gere nome de arquivo, title, alt e descrição para SEO, recorte em massa, comprima PDFs, converta áudio do WhatsApp para MP3 e transcreva, direto no navegador. Nada sai da sua máquina.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-32.png">
   <link rel="apple-touch-icon" href="icon-180.png">
@@ -1589,6 +1589,113 @@
       margin-left: auto;
     }
 
+    /* ---- Modo Áudio ---- */
+    .au-select {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    .au-model-status {
+      color: var(--accent-dark);
+    }
+
+    .au-model-status.err {
+      color: var(--danger);
+    }
+
+    .au-meter {
+      display: block;
+      height: 4px;
+      margin-top: 6px;
+      border-radius: 2px;
+      background: #E8EAEC;
+      overflow: hidden;
+      max-width: 360px;
+    }
+
+    .au-meter i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      transition: width .2s;
+    }
+
+    .au-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 5px;
+      background: #DCF3E4;
+      color: #1C7A45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .au-name {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .au-name small {
+      font-family: var(--font-data);
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .au-detail {
+      padding: 0 0 14px 48px;
+      border-bottom: 1px solid #EEF0F2;
+    }
+
+    .au-detail audio {
+      width: 100%;
+      max-width: 420px;
+      height: 34px;
+      margin-bottom: 8px;
+    }
+
+    .au-text {
+      width: 100%;
+      min-height: 84px;
+      resize: vertical;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #FBFBFC;
+    }
+
+    .au-text.live {
+      color: var(--ink-soft);
+    }
+
+    .au-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .au-err {
+      font-size: 11.5px;
+      color: var(--danger);
+      padding: 0 0 10px 48px;
+      margin-top: -6px;
+    }
+
     @media (max-width: 720px) {
 
       .ct-top,
@@ -1664,6 +1771,7 @@
         <li>Recorte em massa</li>
         <li>Compressão de PDF</li>
         <li>Contraste de cores (WCAG)</li>
+        <li>Áudio do WhatsApp: MP3 e transcrição</li>
       </ul>
     </header>
 
@@ -1672,6 +1780,7 @@
       <button type="button" class="mode-tab" id="tabCrop">Recortar</button>
       <button type="button" class="mode-tab" id="tabContrast">Contraste</button>
       <button type="button" class="mode-tab" id="tabPdf">PDF</button>
+      <button type="button" class="mode-tab" id="tabAudio">Áudio</button>
     </div>
 
     <div id="imageMode">
@@ -2081,8 +2190,75 @@
       </div>
     </div><!-- /pdfMode -->
 
+    <div id="audioMode" style="display:none;">
+      <div class="panel">
+        <div class="dropzone" id="auDropzone">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5B6470" stroke-width="1.6">
+            <path d="M12 4v11M12 4l-4 4M12 4l4 4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M5 16v2a2 2 0 002 2h10a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="main">Arraste áudios do WhatsApp aqui ou clique para escolher</div>
+          <div class="sub">.opus e .ogg do WhatsApp, e também .m4a, .mp3, .wav, .aac e .webm. O áudio não sai da sua máquina.</div>
+          <input type="file" id="auFileInput" multiple
+            accept="audio/*,.opus,.ogg,.oga,.m4a,.aac,.wav,.mp3,.webm,.weba,.flac">
+        </div>
+
+        <div class="controls">
+          <div class="control-group">
+            <label>MP3</label>
+            <label class="seg"><input type="radio" name="auQuality" value="voz" checked><span>Voz (64 kbps, mono)</span></label>
+            <label class="seg"><input type="radio" name="auQuality" value="padrao"><span>Padrão (128 kbps)</span></label>
+            <label class="seg"><input type="radio" name="auQuality" value="alta"><span>Alta (192 kbps)</span></label>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn-ghost" id="auClearBtn" disabled>Limpar</button>
+          <button class="btn-primary" id="auMp3Btn" disabled>Converter para MP3</button>
+        </div>
+
+        <div class="controls">
+          <div class="control-group">
+            <label for="auLang">Idioma</label>
+            <select id="auLang" class="au-select">
+              <option value="portuguese">Português</option>
+              <option value="">Detectar automaticamente</option>
+              <option value="english">Inglês</option>
+              <option value="spanish">Espanhol</option>
+              <option value="italian">Italiano</option>
+              <option value="french">Francês</option>
+              <option value="german">Alemão</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Transcrição</label>
+            <label class="seg"><input type="radio" name="auModel" value="preciso" checked><span>Precisa (recomendada)</span></label>
+            <label class="seg"><input type="radio" name="auModel" value="rapido"><span>Leve</span></label>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn-primary" id="auTxBtn" disabled>Transcrever tudo</button>
+        </div>
+        <p class="level-hint" id="auHint"></p>
+        <p class="level-hint au-model-status" id="auModelStatus" hidden></p>
+      </div>
+
+      <div class="panel queue" id="auQueuePanel" style="display:none;">
+        <div id="auQueueList"></div>
+      </div>
+
+      <div class="queue-empty" id="auEmptyState">Nenhum áudio adicionado ainda</div>
+
+      <div class="summary" id="auSummary" style="display:none;">
+        <div class="stat"><span class="n" id="auSumCount">0</span><span class="l">áudios</span></div>
+        <div class="stat"><span class="n" id="auSumDur">0:00</span><span class="l">duração</span></div>
+        <div class="stat"><span class="n" id="auSumMp3">0</span><span class="l">MP3</span></div>
+        <div class="stat"><span class="n" id="auSumTx">0</span><span class="l">transcrições</span></div>
+        <div class="spacer"></div>
+        <button id="auZipBtn" disabled>Baixar tudo (.zip)</button>
+      </div>
+    </div><!-- /audioMode -->
+
     <footer>Processamento 100% local, no navegador. WebP via Canvas API; AVIF via encoder WASM (@jsquash/avif);
-      PDF via pdf-lib / pdf.js. Recomendado Chrome ou Edge.</footer>
+      PDF via pdf-lib / pdf.js; MP3 via LAME (lamejs); transcrição via Whisper (transformers.js), rodando no seu
+      computador. Recomendado Chrome ou Edge.</footer>
   </div>
 
   <script type="module">
@@ -3079,6 +3255,7 @@
         { key: 'crop', btn: document.getElementById('tabCrop'), el: document.getElementById('cropMode') },
         { key: 'contrast', btn: document.getElementById('tabContrast'), el: document.getElementById('contrastMode') },
         { key: 'pdf', btn: document.getElementById('tabPdf'), el: document.getElementById('pdfMode') },
+        { key: 'audio', btn: document.getElementById('tabAudio'), el: document.getElementById('audioMode') },
       ];
       function show(key) {
         modes.forEach(function (m) {
@@ -4888,6 +5065,576 @@
 
         pdfDownloadZipBtn.textContent = 'Baixar tudo (.zip)';
         pdfDownloadZipBtn.disabled = false;
+      });
+    })();
+  </script>
+  <script>
+    // ---------------------------------------------------------------------
+    // Modo Áudio — áudio do WhatsApp (.opus/.ogg) e outros formatos:
+    // conversão para MP3 (LAME/lamejs num worker) e transcrição local com
+    // Whisper (transformers.js num worker). IIFE própria, helpers duplicados,
+    // no mesmo padrão dos outros modos.
+    // ---------------------------------------------------------------------
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const dropzone = $('auDropzone');
+      const fileInput = $('auFileInput');
+      const mp3Btn = $('auMp3Btn');
+      const txBtn = $('auTxBtn');
+      const clearBtn = $('auClearBtn');
+      const queuePanel = $('auQueuePanel');
+      const queueList = $('auQueueList');
+      const emptyState = $('auEmptyState');
+      const summary = $('auSummary');
+      const zipBtn = $('auZipBtn');
+      const langSel = $('auLang');
+      const hint = $('auHint');
+      const modelStatus = $('auModelStatus');
+      const qualityRadios = Array.from(document.querySelectorAll('input[name="auQuality"]'));
+      const modelRadios = Array.from(document.querySelectorAll('input[name="auModel"]'));
+
+      const PREFS_KEY = 'webp-em-massa:audio:v1';
+      const QUALITY = {
+        voz: { kbps: 64, mono: true },
+        padrao: { kbps: 128, mono: false },
+        alta: { kbps: 192, mono: false },
+      };
+      const MODEL_HINT = {
+        preciso: 'Transcrição com o Whisper small, rodando no seu computador. Na 1ª vez baixa o modelo (~410 MB) e guarda no navegador; depois é instantâneo. Com placa de vídeo (Chrome/Edge) um áudio de 1 minuto leva uns 15 segundos.',
+        rapido: 'Leve: Whisper base (~140 MB na 1ª vez). Para computadores mais fracos ou sem placa de vídeo — erra bem mais nomes e palavras, e às vezes repete trechos em áudios longos.',
+      };
+
+      let items = []; // { id, file, name, size, duration, status, mp3Blob, mp3Url, text, chunks, txState, txPartial, txProgress, error }
+      let nextId = 1;
+      let busy = false;
+
+      // ---- preferências ----
+      try {
+        const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+        if (p.quality) qualityRadios.forEach((r) => { r.checked = r.value === p.quality; });
+        if (p.model) modelRadios.forEach((r) => { r.checked = r.value === p.model; });
+        if (typeof p.lang === 'string') langSel.value = p.lang;
+      } catch (e) { /* ignore */ }
+      const sel = (radios, def) => { const r = radios.find((x) => x.checked); return r ? r.value : def; };
+      function savePrefs() {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify({
+            quality: sel(qualityRadios, 'voz'), model: sel(modelRadios, 'preciso'), lang: langSel.value,
+          }));
+        } catch (e) { /* ignore */ }
+      }
+      function updateHint() { hint.textContent = MODEL_HINT[sel(modelRadios, 'preciso')]; }
+      qualityRadios.concat(modelRadios).forEach((r) => r.addEventListener('change', () => { savePrefs(); updateHint(); }));
+      langSel.addEventListener('change', savePrefs);
+      updateHint();
+
+      // ---- helpers ----
+      function formatSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+      function formatDur(sec) {
+        if (!isFinite(sec)) return '—';
+        const s = Math.round(sec);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = String(s % 60).padStart(2, '0');
+        return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
+      }
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        }[c]));
+      }
+      function baseName(name) {
+        const clean = String(name).replace(/[\/\\]/g, '_').replace(/^\.+/, '');
+        const dot = clean.lastIndexOf('.');
+        return dot > 0 ? clean.slice(0, dot) : clean;
+      }
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      function srtTime(t) {
+        const ms = Math.max(0, Math.round(t * 1000));
+        const h = Math.floor(ms / 3600000);
+        const m = Math.floor((ms % 3600000) / 60000);
+        const s = Math.floor((ms % 60000) / 1000);
+        const r = ms % 1000;
+        const p = (n, w) => String(n).padStart(w, '0');
+        return `${p(h, 2)}:${p(m, 2)}:${p(s, 2)},${p(r, 3)}`;
+      }
+      function buildSrt(item) {
+        const chunks = (item.chunks || []).filter((c) => c.text && c.text.trim());
+        if (!chunks.length) return `1\n${srtTime(0)} --> ${srtTime(item.duration || 1)}\n${item.text || ''}\n`;
+        return chunks.map((c, i) => {
+          const start = c.timestamp && c.timestamp[0] != null ? c.timestamp[0] : 0;
+          let end = c.timestamp && c.timestamp[1] != null ? c.timestamp[1] : (item.duration || start + 2);
+          if (end <= start) end = start + 1;
+          return `${i + 1}\n${srtTime(start)} --> ${srtTime(end)}\n${c.text.trim()}\n`;
+        }).join('\n');
+      }
+
+      // ---- decodificação ----
+      // Chrome/Edge/Firefox decodificam Ogg Opus nativamente. Onde não dá (Safari
+      // antigo), cai num decodificador Opus em WASM carregado só nessa hora.
+      let oggLib = null;
+      function loadOggDecoder() {
+        if (oggLib) return oggLib;
+        oggLib = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = './vendor/audio/ogg-opus-decoder.min.js?v=8e719ab428';
+          s.onload = () => {
+            const lib = window['ogg-opus-decoder'];
+            lib && lib.OggOpusDecoder ? resolve(lib) : reject(new Error('decodificador Opus indisponível'));
+          };
+          s.onerror = () => { oggLib = null; reject(new Error('não carregou o decodificador Opus')); };
+          document.head.appendChild(s);
+        });
+        return oggLib;
+      }
+      function isOgg(bytes) {
+        return bytes.length > 4 && bytes[0] === 0x4f && bytes[1] === 0x67 && bytes[2] === 0x67 && bytes[3] === 0x53;
+      }
+      async function decodeFile(file) {
+        const buf = await file.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        const ctx = new OfflineAudioContext(1, 1, 48000);
+        try {
+          return await ctx.decodeAudioData(buf.slice(0));
+        } catch (nativeErr) {
+          if (!isOgg(bytes)) throw new Error('formato de áudio não suportado por este navegador');
+          const lib = await loadOggDecoder();
+          const dec = new lib.OggOpusDecoder();
+          await dec.ready;
+          try {
+            const out = await dec.decodeFile(bytes);
+            if (!out.samplesDecoded) throw new Error('arquivo Opus vazio ou corrompido');
+            const ab = new AudioBuffer({
+              length: out.samplesDecoded,
+              numberOfChannels: out.channelData.length,
+              sampleRate: out.sampleRate,
+            });
+            out.channelData.forEach((ch, i) => ab.copyToChannel(ch, i));
+            return ab;
+          } finally {
+            dec.free();
+          }
+        }
+      }
+      async function resample(buffer, rate, channels) {
+        const length = Math.max(1, Math.ceil(buffer.duration * rate));
+        const ctx = new OfflineAudioContext(channels, length, rate);
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(ctx.destination);
+        src.start();
+        const out = await ctx.startRendering();
+        const chs = [];
+        for (let i = 0; i < channels; i++) chs.push(out.getChannelData(i));
+        return chs;
+      }
+
+      // ---- worker MP3 ----
+      let mp3Worker = null;
+      let mp3Seq = 0;
+      const mp3Pending = new Map();
+      function ensureMp3Worker() {
+        if (mp3Worker) return mp3Worker;
+        mp3Worker = new Worker('./vendor/audio/mp3-worker.js?v=8bf829dd9c', { type: 'module' });
+        mp3Worker.onmessage = (e) => {
+          const { id, ok, blob, error, progress } = e.data;
+          const p = mp3Pending.get(id);
+          if (!p) return;
+          if (progress != null) { if (p.onProgress) p.onProgress(progress); return; }
+          mp3Pending.delete(id);
+          ok ? p.resolve(blob) : p.reject(new Error(error || 'erro no encoder MP3'));
+        };
+        mp3Worker.onerror = (e) => {
+          const msg = (e && e.message) || 'falha ao carregar o encoder MP3';
+          mp3Pending.forEach((p) => p.reject(new Error(msg)));
+          mp3Pending.clear();
+          mp3Worker = null;
+        };
+        return mp3Worker;
+      }
+      function encodeMp3(channels, sampleRate, kbps, onProgress) {
+        ensureMp3Worker();
+        const id = ++mp3Seq;
+        return new Promise((resolve, reject) => {
+          mp3Pending.set(id, { resolve, reject, onProgress });
+          mp3Worker.postMessage({ id, channels, sampleRate, kbps }, channels.map((c) => c.buffer));
+        });
+      }
+
+      // ---- worker Whisper ----
+      let txWorker = null;
+      let txSeq = 0;
+      const txPending = new Map();
+      function setModelStatus(text, isErr) {
+        modelStatus.hidden = !text;
+        modelStatus.classList.toggle('err', !!isErr);
+        modelStatus.innerHTML = text || '';
+      }
+      function onModelStage(m) {
+        if (m.stage === 'loading') {
+          setModelStatus('Preparando o modelo de transcrição…');
+        } else if (m.stage === 'download') {
+          const pct = m.total ? Math.min(100, Math.round((m.loaded / m.total) * 100)) : 0;
+          setModelStatus(`Carregando o modelo de transcrição: ${formatSize(m.loaded)} de ${formatSize(m.total)} (só baixa da internet na 1ª vez)`
+            + `<span class="au-meter"><i style="width:${pct}%"></i></span>`);
+        } else if (m.stage === 'ready') {
+          setModelStatus(m.device === 'webgpu'
+            ? 'Modelo pronto — usando a placa de vídeo (WebGPU).'
+            : 'Modelo pronto — usando o processador (WASM). Em Chrome/Edge com WebGPU fica bem mais rápido.');
+        }
+      }
+      function ensureTxWorker() {
+        if (txWorker) return txWorker;
+        txWorker = new Worker('./vendor/audio/whisper-worker.js?v=20c85e5cc4', { type: 'module' });
+        txWorker.onmessage = (e) => {
+          const m = e.data;
+          const p = txPending.get(m.id);
+          if (!p) return;
+          if (m.stage) {
+            if (m.stage === 'partial') { if (p.onPartial) p.onPartial(m); } else onModelStage(m);
+            return;
+          }
+          txPending.delete(m.id);
+          m.ok ? p.resolve(m) : p.reject(new Error(m.error || 'erro na transcrição'));
+        };
+        txWorker.onerror = (e) => {
+          const msg = (e && e.message) || 'não foi possível carregar o transcritor (verifique a conexão na 1ª vez)';
+          txPending.forEach((p) => p.reject(new Error(msg)));
+          txPending.clear();
+          txWorker = null;
+          setModelStatus('Falha ao carregar o transcritor: ' + escapeHtml(msg), true);
+        };
+        return txWorker;
+      }
+      function transcribe(audio16k, language, model, onPartial) {
+        ensureTxWorker();
+        const id = ++txSeq;
+        return new Promise((resolve, reject) => {
+          txPending.set(id, { resolve, reject, onPartial });
+          txWorker.postMessage({ id, audio: audio16k, language, model }, [audio16k.buffer]);
+        });
+      }
+
+      // ---- fila ----
+      dropzone.addEventListener('click', () => fileInput.click());
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('drag'); });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('drag'); });
+      });
+      dropzone.addEventListener('drop', (e) => addFiles(e.dataTransfer.files));
+      fileInput.addEventListener('change', (e) => { addFiles(e.target.files); fileInput.value = ''; });
+
+      const AUDIO_EXT = /\.(opus|ogg|oga|m4a|aac|wav|mp3|webm|weba|flac|mp4|amr|3gp)$/i;
+      async function addFiles(fileList) {
+        const files = Array.from(fileList).filter((f) => (f.type && f.type.startsWith('audio/')) || AUDIO_EXT.test(f.name));
+        const added = files.map((file) => {
+          const it = { id: nextId++, file, name: file.name, size: file.size, duration: NaN, status: 'lendo…' };
+          items.push(it);
+          return it;
+        });
+        renderQueue();
+        updateActions();
+        for (const it of added) {
+          try {
+            const buf = await decodeFile(it.file);
+            it.duration = buf.duration;
+            it.status = 'pronto';
+          } catch (err) {
+            it.status = 'erro';
+            it.error = err.message;
+          }
+          if (items.includes(it)) renderRow(it);
+        }
+        updateSummary();
+        updateActions();
+      }
+
+      function removeItem(id) {
+        const it = items.find((x) => x.id === id);
+        if (!it || it.txState === 'rodando' || it.status === 'convertendo…') return;
+        if (it.mp3Url) URL.revokeObjectURL(it.mp3Url);
+        if (it.srcUrl) URL.revokeObjectURL(it.srcUrl);
+        items = items.filter((x) => x.id !== id);
+        renderQueue();
+        updateActions();
+        updateSummary();
+      }
+
+      const ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>';
+      const DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>';
+
+      function rowHtml(it) {
+        const safe = escapeHtml(it.name);
+        const dur = isFinite(it.duration) ? formatDur(it.duration) : '';
+        let result;
+        if (it.mp3Blob) result = `<span class="saved">MP3 · ${formatSize(it.mp3Blob.size)}</span>`;
+        else result = `<span class="status">${escapeHtml(it.status)}</span>`;
+        const actions = [];
+        if (it.mp3Url) {
+          actions.push(`<a href="${it.mp3Url}" download="${escapeHtml(baseName(it.name))}.mp3" class="dl-btn" title="Baixar o MP3">${DL_ICON}<span>MP3</span></a>`);
+        }
+        if (it.status !== 'erro' && it.status !== 'lendo…' && !it.txState) {
+          actions.push(`<button type="button" class="dl-btn ghost" data-tx="${it.id}" title="Transcrever só este áudio">Transcrever</button>`);
+        }
+        const detail = it.txState ? detailHtml(it) : '';
+        const err = it.error ? `<div class="au-err">${escapeHtml(it.error)}</div>` : '';
+        return `
+        <div class="row${detail ? ' has-editor' : ''}" data-row="${it.id}">
+          <span class="au-icon">${ICON}</span>
+          <span class="au-name"><span class="fname" title="${safe}">${safe}</span>${dur ? `<small>${dur}</small>` : ''}</span>
+          <span class="size original">${formatSize(it.size)}</span>
+          ${result}
+          <span class="row-actions">${actions.join('')}</span>
+          <button class="row-remove" title="Remover" data-remove="${it.id}">×</button>
+        </div>${err}${detail}`;
+      }
+
+      function txLabel(it) {
+        if (it.txState === 'fila') return 'Na fila para transcrever…';
+        if (it.txState === 'rodando') {
+          return it.txProgress != null ? `Transcrevendo… ${it.txProgress}%` : 'Transcrevendo…';
+        }
+        if (it.txState === 'erro') return 'Erro na transcrição';
+        return 'Transcrição — pode editar antes de copiar ou baixar';
+      }
+
+      function detailHtml(it) {
+        if (!it.srcUrl) it.srcUrl = URL.createObjectURL(it.file);
+        const done = it.txState === 'ok';
+        const value = done ? it.text : (it.txPartial || '');
+        const tools = done ? `
+            <button type="button" class="dl-btn" data-copy="${it.id}">Copiar texto</button>
+            <button type="button" class="dl-btn ghost" data-txt="${it.id}">${DL_ICON}<span>.txt</span></button>
+            <button type="button" class="dl-btn ghost" data-srt="${it.id}" title="Legenda com tempos (o .srt usa o texto original, sem as suas edições)">${DL_ICON}<span>.srt</span></button>
+            <button type="button" class="dl-btn ghost" data-retx="${it.id}" title="Útil depois de trocar o idioma ou a opção Rápida/Precisa">Transcrever de novo</button>`
+          : '';
+        return `
+        <div class="au-detail" data-detail="${it.id}">
+          <audio controls preload="none" src="${it.srcUrl}"></audio>
+          <textarea class="au-text${done ? '' : ' live'}" data-text="${it.id}" ${done ? '' : 'readonly'}
+            placeholder="${escapeHtml(txLabel(it))}">${escapeHtml(value)}</textarea>
+          <div class="au-tools"><span data-txlabel="${it.id}">${escapeHtml(txLabel(it))}</span>${tools}</div>
+        </div>`;
+      }
+
+      function bindRow(scope) {
+        scope.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => removeItem(Number(b.dataset.remove))));
+        scope.querySelectorAll('[data-tx]').forEach((b) => b.addEventListener('click', () => runTranscription([items.find((x) => x.id === Number(b.dataset.tx))])));
+        scope.querySelectorAll('[data-retx]').forEach((b) => b.addEventListener('click', () => runTranscription([items.find((x) => x.id === Number(b.dataset.retx))])));
+        scope.querySelectorAll('[data-text]').forEach((t) => t.addEventListener('input', () => {
+          const it = items.find((x) => x.id === Number(t.dataset.text));
+          if (it && it.txState === 'ok') it.text = t.value;
+        }));
+        scope.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+          const it = items.find((x) => x.id === Number(b.dataset.copy));
+          if (!it) return;
+          try {
+            await navigator.clipboard.writeText(it.text);
+          } catch (e) {
+            const ta = scope.querySelector(`[data-text="${it.id}"]`) || queueList.querySelector(`[data-text="${it.id}"]`);
+            if (ta) { ta.select(); document.execCommand('copy'); }
+          }
+          b.textContent = 'Copiado ✓';
+          setTimeout(() => { b.textContent = 'Copiar texto'; }, 1600);
+        }));
+        scope.querySelectorAll('[data-txt]').forEach((b) => b.addEventListener('click', () => {
+          const it = items.find((x) => x.id === Number(b.dataset.txt));
+          if (it) downloadBlob(new Blob([it.text + '\n'], { type: 'text/plain;charset=utf-8' }), baseName(it.name) + '.txt');
+        }));
+        scope.querySelectorAll('[data-srt]').forEach((b) => b.addEventListener('click', () => {
+          const it = items.find((x) => x.id === Number(b.dataset.srt));
+          if (it) downloadBlob(new Blob([buildSrt(it)], { type: 'application/x-subrip;charset=utf-8' }), baseName(it.name) + '.srt');
+        }));
+      }
+
+      function renderQueue() {
+        if (items.length === 0) {
+          queuePanel.style.display = 'none';
+          emptyState.style.display = 'block';
+          queueList.innerHTML = '';
+          return;
+        }
+        emptyState.style.display = 'none';
+        queuePanel.style.display = 'block';
+        queueList.innerHTML = items.map((it) => `<div class="au-item" data-item="${it.id}">${rowHtml(it)}</div>`).join('');
+        bindRow(queueList);
+      }
+
+      // Re-renderiza só um item (não perde foco/edição dos outros).
+      function renderRow(it) {
+        const el = queueList.querySelector(`[data-item="${it.id}"]`);
+        if (!el) return renderQueue();
+        el.innerHTML = rowHtml(it);
+        bindRow(el);
+      }
+
+      // Atualização leve durante a transcrição: só o texto parcial e o rótulo.
+      function updateLive(it) {
+        const ta = queueList.querySelector(`[data-text="${it.id}"]`);
+        const lb = queueList.querySelector(`[data-txlabel="${it.id}"]`);
+        if (!ta || !lb) return renderRow(it);
+        ta.value = it.txPartial || '';
+        ta.scrollTop = ta.scrollHeight;
+        lb.textContent = txLabel(it);
+      }
+
+      function updateActions() {
+        const usable = items.filter((it) => it.status !== 'erro' && it.status !== 'lendo…');
+        mp3Btn.disabled = busy || !usable.some((it) => !it.mp3Blob);
+        txBtn.disabled = busy || !usable.some((it) => it.txState !== 'ok');
+        clearBtn.disabled = busy || items.length === 0;
+      }
+
+      function updateSummary() {
+        const ok = items.filter((it) => isFinite(it.duration));
+        if (!ok.length) { summary.style.display = 'none'; return; }
+        summary.style.display = 'flex';
+        $('auSumCount').textContent = ok.length;
+        $('auSumDur').textContent = formatDur(ok.reduce((s, it) => s + it.duration, 0));
+        const mp3 = items.filter((it) => it.mp3Blob).length;
+        const tx = items.filter((it) => it.txState === 'ok').length;
+        $('auSumMp3').textContent = mp3;
+        $('auSumTx').textContent = tx;
+        zipBtn.disabled = busy || (mp3 + tx === 0);
+      }
+
+      function setBusy(v) {
+        busy = v;
+        dropzone.style.pointerEvents = v ? 'none' : 'auto';
+        updateActions();
+        updateSummary();
+      }
+
+      // ---- conversão MP3 ----
+      mp3Btn.addEventListener('click', async () => {
+        const q = QUALITY[sel(qualityRadios, 'voz')];
+        setBusy(true);
+        for (const it of items) {
+          if (it.mp3Blob || it.status === 'erro' || it.status === 'lendo…') continue;
+          it.status = 'convertendo…';
+          it.error = null;
+          renderRow(it);
+          try {
+            const buf = await decodeFile(it.file);
+            const ch = q.mono ? 1 : Math.min(2, buf.numberOfChannels);
+            const pcm = await resample(buf, 44100, ch);
+            const blob = await encodeMp3(pcm, 44100, q.kbps, (pct) => {
+              it.status = `convertendo… ${pct}%`;
+              const st = queueList.querySelector(`[data-row="${it.id}"] .status`);
+              if (st) st.textContent = it.status;
+            });
+            it.mp3Blob = blob;
+            it.mp3Url = URL.createObjectURL(blob);
+            it.status = 'pronto';
+          } catch (err) {
+            console.warn('[audio] falha no MP3', it.name, err);
+            it.status = 'pronto';
+            it.error = 'Não deu pra converter: ' + err.message;
+          }
+          renderRow(it);
+          updateSummary();
+        }
+        setBusy(false);
+      });
+
+      // ---- transcrição ----
+      txBtn.addEventListener('click', () => {
+        runTranscription(items.filter((it) => it.txState !== 'ok' && it.status !== 'erro' && it.status !== 'lendo…'));
+      });
+
+      async function runTranscription(list) {
+        list = list.filter(Boolean);
+        if (!list.length || busy) return;
+        const language = langSel.value;
+        const model = sel(modelRadios, 'preciso');
+        setBusy(true);
+        list.forEach((it) => { it.txState = 'fila'; it.txPartial = ''; it.txProgress = null; it.error = null; renderRow(it); });
+        for (const it of list) {
+          if (!items.includes(it)) continue;
+          it.txState = 'rodando';
+          renderRow(it);
+          try {
+            const buf = await decodeFile(it.file);
+            const [mono] = await resample(buf, 16000, 1);
+            const audio = new Float32Array(mono); // cópia própria pra transferir ao worker
+            const res = await transcribe(audio, language, model, (m) => {
+              it.txPartial = m.text.replace(/\s+/g, ' ').trimStart();
+              it.txProgress = m.total ? Math.min(99, Math.round((m.done / m.total) * 100)) : null;
+              updateLive(it);
+            });
+            it.text = res.text;
+            it.chunks = res.chunks;
+            it.txState = 'ok';
+            if (!it.text) it.text = '';
+          } catch (err) {
+            console.warn('[audio] falha na transcrição', it.name, err);
+            it.txState = 'erro';
+            it.error = 'Não deu pra transcrever: ' + err.message;
+          }
+          renderRow(it);
+          updateSummary();
+        }
+        setBusy(false);
+      }
+
+      // ---- limpar / zip ----
+      clearBtn.addEventListener('click', () => {
+        if (busy) return;
+        items.forEach((it) => {
+          if (it.mp3Url) URL.revokeObjectURL(it.mp3Url);
+          if (it.srcUrl) URL.revokeObjectURL(it.srcUrl);
+        });
+        items = [];
+        renderQueue();
+        updateActions();
+        updateSummary();
+      });
+
+      zipBtn.addEventListener('click', async () => {
+        const zip = new JSZip();
+        const used = new Set();
+        const unique = (name) => {
+          const dot = name.lastIndexOf('.');
+          const b = name.slice(0, dot);
+          const ext = name.slice(dot);
+          let n = name;
+          let i = 1;
+          while (used.has(n.toLowerCase())) { i++; n = `${b}-${i}${ext}`; }
+          used.add(n.toLowerCase());
+          return n;
+        };
+        let count = 0;
+        items.forEach((it) => {
+          const b = baseName(it.name);
+          if (it.mp3Blob) { zip.file(unique(b + '.mp3'), it.mp3Blob); count++; }
+          if (it.txState === 'ok') {
+            zip.file(unique(b + '.txt'), it.text + '\n');
+            zip.file(unique(b + '.srt'), buildSrt(it));
+            count++;
+          }
+        });
+        if (!count) return;
+        zipBtn.disabled = true;
+        zipBtn.textContent = 'Compactando…';
+        const content = await zip.generateAsync({ type: 'blob' });
+        downloadBlob(content, 'audios-whatsapp.zip');
+        zipBtn.textContent = 'Baixar tudo (.zip)';
+        zipBtn.disabled = false;
       });
     })();
   </script>

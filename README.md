@@ -66,6 +66,22 @@ Para áudios do WhatsApp (`.opus`/`.ogg`) e outros formatos (`.m4a`, `.mp3`, `.w
   Whisper ("que ter que ter…") são limpas automaticamente. O texto aparece enquanto transcreve, pode ser editado, e
   sai como `.txt` ou `.srt` (legenda com tempos). O `.zip` junta os MP3, `.txt` e `.srt`.
 
+### Fatias
+Para e-mail marketing: pega a arte inteira (JPG/PNG exportado do Photoshop) e gera o HTML de fatias com links, sem os
+espaços que o "Salvar para Web" do Photoshop deixa em alguns leitores de e-mail.
+- **Cortes em grade**: linha horizontal atravessa a arte toda; linha vertical vale só dentro de uma faixa. Arraste para
+  ajustar, setas movem 1 px (Shift, 10 px), duplo clique/Delete remove, Ctrl/Cmd+Z desfaz. **Sugerir cortes** acha as
+  faixas de cor lisa entre as seções. Atalhos: `S` seleciona, `H` corte horizontal, `V` corte vertical.
+- **Lista de fatias** com link e texto alternativo de cada uma (links sem `https://` são completados).
+- **HTML à prova de cliente de e-mail**: cada faixa é uma linha de tabela (sem `rowspan`/`colspan`), `<img>` com
+  `display:block`, `border:0` e `width`/`height`, sem espaço entre as tags do `<td>`, wrapper para Outlook (MSO),
+  pré-cabeçalho opcional e `color-scheme: light`. Fatias de cor lisa viram `<td bgcolor>` em vez de imagem.
+- **Retina**: a arte pode ter 1200 px e o e-mail 600 px; as imagens saem em alta resolução (ou reduzidas, à escolha).
+  Layout **responsivo** (encolhe no celular) ou **fixo**.
+- Saída em JPG, PNG ou WebP, com o endereço (URL) onde as imagens serão hospedadas. Pré-visualização em computador e
+  celular dentro da própria página, checagem (alt faltando, HTML > 100 KB que o Gmail corta, peso, WebP) e `.zip` com
+  `index.html` + `images/`.
+
 ## Estrutura
 
 ```

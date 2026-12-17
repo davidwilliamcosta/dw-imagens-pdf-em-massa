@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ferramentas em massa para sites e lojas virtuais</title>
   <meta name="description"
-    content="Ferramentas em massa para sites e lojas virtuais: WebP e AVIF com SEO, recorte, contraste de cores, compressão de PDF e áudio do WhatsApp em MP3 ou texto.">
+    content="Ferramentas em massa para sites e lojas virtuais: WebP e AVIF com SEO, recorte, contraste de cores, compressão de PDF, áudio do WhatsApp em MP3 ou texto e fatias de e-mail marketing em HTML.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-32.png">
   <link rel="apple-touch-icon" href="icon-180.png">
@@ -1753,6 +1753,424 @@
         flex-wrap: wrap;
       }
     }
+
+    /* ---- Modo Fatias (e-mail marketing) ---- */
+    .mode-tabs {
+      flex-wrap: wrap;
+    }
+
+    .sl-toolbar {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+      gap: 12px 18px;
+    }
+
+    .sl-toolbar .btn-ghost {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .sl-coord {
+      font-family: var(--font-data);
+      font-size: 12px;
+      color: var(--ink-soft);
+      min-width: 92px;
+      text-align: right;
+    }
+
+    .sl-viewport {
+      margin-top: 14px;
+      max-height: 68vh;
+      overflow: auto;
+      scrollbar-gutter: stable;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background:
+        repeating-conic-gradient(#E9EBEE 0% 25%, #F6F7F8 0% 50%) 0 0 / 16px 16px;
+    }
+
+    .sl-stage {
+      position: relative;
+      margin: 0 auto;
+      outline: none;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .sl-stage.tool-h,
+    .sl-stage.tool-v {
+      cursor: crosshair;
+    }
+
+    .sl-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .sl-overlay {
+      position: absolute;
+      inset: 0;
+    }
+
+    .sl-cell {
+      position: absolute;
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.5);
+    }
+
+    .sl-cell.sel {
+      background: rgba(37, 99, 235, 0.16);
+      box-shadow: inset 0 0 0 2px #2563EB;
+    }
+
+    .sl-badge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: #2563EB;
+      color: #fff;
+      font: 600 10.5px/1.5 var(--font-data);
+      padding: 0 5px;
+      border-radius: 0 0 4px 0;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .sl-badge.noalt {
+      background: #B45F06;
+    }
+
+    .sl-badge.solid {
+      background: #5B6470;
+    }
+
+    .sl-line {
+      position: absolute;
+      z-index: 2;
+    }
+
+    .sl-line.h {
+      left: 0;
+      right: 0;
+      height: 11px;
+      margin-top: -5px;
+      cursor: ns-resize;
+    }
+
+    .sl-line.v {
+      width: 11px;
+      margin-left: -5px;
+      cursor: ew-resize;
+    }
+
+    .sl-line::after {
+      content: '';
+      position: absolute;
+      background: #2563EB;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75);
+    }
+
+    .sl-line.h::after {
+      left: 0;
+      right: 0;
+      top: 5px;
+      height: 1px;
+    }
+
+    .sl-line.v::after {
+      top: 0;
+      bottom: 0;
+      left: 5px;
+      width: 1px;
+    }
+
+    .sl-line.sel::after {
+      background: #F59E0B;
+    }
+
+    .sl-line:hover::after {
+      background: #F59E0B;
+    }
+
+    .sl-guide {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+      background: #F59E0B;
+      display: none;
+    }
+
+    .sl-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 14px;
+      padding: 12px 8px;
+      border-bottom: 1px solid #EEF0F2;
+      border-radius: 6px;
+    }
+
+    .sl-item.sel {
+      background: var(--accent-soft);
+    }
+
+    .sl-thumb {
+      width: 140px;
+      min-height: 44px;
+      max-height: 84px;
+      background: #F4F5F6;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .sl-thumb canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 84px;
+    }
+
+    .sl-meta {
+      font-family: var(--font-data);
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .sl-meta b {
+      color: var(--ink);
+    }
+
+    .sl-tag {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0 8px;
+      margin-left: 6px;
+      background: #E8EAEC;
+      color: var(--ink-soft);
+    }
+
+    .sl-tag i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: -1px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .sl-tag.warn {
+      background: #FBEBD2;
+      color: #8A4B00;
+    }
+
+    .sl-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sl-input {
+      width: 100%;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    .sl-input:disabled {
+      background: #F4F5F6;
+      color: #A9AFB6;
+    }
+
+    .sl-h {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .sl-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+      margin-top: 14px;
+    }
+
+    .sl-opt {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .sl-opt.wide {
+      grid-column: 1 / -1;
+    }
+
+    .sl-opt>label,
+    .sl-opt>.lbl {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .sl-opt small {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .sl-opt .inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sl-opt input[type="color"] {
+      width: 38px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: none;
+    }
+
+    .sl-result {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sl-stale {
+      background: #FBEBD2;
+      color: #8A4B00;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .sl-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 26px;
+      margin-bottom: 14px;
+    }
+
+    .sl-stats .stat .n {
+      font-family: var(--font-data);
+      font-size: 17px;
+      font-weight: 600;
+      display: block;
+    }
+
+    .sl-stats .stat .l {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .sl-warns {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .sl-warns li {
+      font-size: 13px;
+      border-radius: 6px;
+      padding: 7px 12px;
+      background: #FBEBD2;
+      color: #6F3B00;
+    }
+
+    .sl-warns li.ok {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .sl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .sl-actions button.secondary {
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .sl-preview-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 16px 0 8px;
+      font-size: 13px;
+    }
+
+    .sl-preview-wrap {
+      background: #DDE0E4;
+      border-radius: 8px;
+      padding: 12px;
+      max-height: 72vh;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sl-frame {
+      border: 0;
+      background: #fff;
+      width: 100%;
+      height: 480px;
+      display: block;
+    }
+
+    .sl-code {
+      width: 100%;
+      min-height: 220px;
+      font-family: var(--font-data);
+      font-size: 11.5px;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      resize: vertical;
+      white-space: pre;
+      color: var(--ink);
+    }
+
+    details.sl-details {
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    details.sl-details summary {
+      cursor: pointer;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 640px) {
+
+      .sl-item,
+      .sl-fields,
+      .sl-opts {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -1771,6 +2189,7 @@
         <li>Compressão de PDF</li>
         <li>Contraste de cores (WCAG)</li>
         <li>Áudio do WhatsApp: MP3 e transcrição</li>
+        <li>Fatias de e-mail marketing em HTML</li>
       </ul>
     </header>
 
@@ -1780,6 +2199,7 @@
       <button type="button" class="mode-tab" id="tabContrast">Contraste</button>
       <button type="button" class="mode-tab" id="tabPdf">PDF</button>
       <button type="button" class="mode-tab" id="tabAudio">Áudio</button>
+      <button type="button" class="mode-tab" id="tabSlice">Fatias</button>
     </div>
 
     <div id="imageMode">
@@ -2254,6 +2674,145 @@
         <button id="auZipBtn" disabled>Baixar tudo (.zip)</button>
       </div>
     </div><!-- /audioMode -->
+
+    <div id="sliceMode" style="display:none;">
+      <div class="panel" id="slDropPanel">
+        <div class="dropzone" id="slDropzone">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5B6470" stroke-width="1.6">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke-linejoin="round" />
+            <path d="M3 9h18M3 15h18M9 9v6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="main">Arraste a arte do e-mail (JPG ou PNG) ou clique para escolher</div>
+          <div class="sub">Exporte o layout do Photoshop inteiro, sem fatias. Aqui você corta, põe os links e gera um HTML que não quebra.</div>
+          <input type="file" id="slFileInput" accept="image/*">
+        </div>
+      </div>
+
+      <div class="panel" id="slEditor" style="display:none;">
+        <div class="controls sl-toolbar">
+          <div class="control-group">
+            <label class="seg"><input type="radio" name="slTool" value="select" checked><span>Selecionar (S)</span></label>
+            <label class="seg"><input type="radio" name="slTool" value="h"><span>Corte horizontal (H)</span></label>
+            <label class="seg"><input type="radio" name="slTool" value="v"><span>Corte vertical (V)</span></label>
+          </div>
+          <div class="spacer"></div>
+          <span class="sl-coord" id="slCoord"></span>
+          <select id="slZoom" class="au-select" title="Zoom">
+            <option value="fit">Ajustar à tela</option>
+            <option value="1">100%</option>
+            <option value="0.5">50%</option>
+          </select>
+        </div>
+        <div class="controls sl-toolbar" style="margin-top:12px;">
+          <button class="btn-ghost" id="slSuggestBtn" title="Corta nas faixas de cor lisa entre as seções">Sugerir cortes</button>
+          <button class="btn-ghost" id="slUndoBtn" disabled>Desfazer</button>
+          <button class="btn-ghost" id="slClearBtn">Limpar cortes</button>
+          <div class="spacer"></div>
+          <span class="level-hint" id="slInfo" style="margin:0;"></span>
+          <button class="btn-ghost" id="slChangeBtn">Trocar imagem</button>
+        </div>
+        <div class="sl-viewport" id="slViewport">
+          <div class="sl-stage" id="slStage" tabindex="0">
+            <canvas id="slCanvas"></canvas>
+            <div class="sl-overlay" id="slOverlay"></div>
+            <div class="sl-guide" id="slGuide"></div>
+          </div>
+        </div>
+        <p class="level-hint" id="slHint"></p>
+      </div>
+
+      <div class="panel" id="slListPanel" style="display:none;">
+        <h3 class="sl-h">Fatias</h3>
+        <p class="level-hint" style="margin:0 0 8px;">Preencha o link e o texto alternativo de cada fatia. Fatias de cor lisa viram células coloridas, sem imagem.</p>
+        <div id="slList"></div>
+      </div>
+
+      <div class="panel" id="slOutPanel" style="display:none;">
+        <h3 class="sl-h">HTML do e-mail</h3>
+        <div class="sl-opts">
+          <div class="sl-opt">
+            <label for="slEmailW">Largura do e-mail (px)</label>
+            <div class="inline"><input type="number" id="slEmailW" min="100" max="2000" value="600"><small id="slWHint"></small></div>
+          </div>
+          <div class="sl-opt">
+            <label for="slPrefix">Nome dos arquivos</label>
+            <input type="text" class="sl-input" id="slPrefix" placeholder="email">
+          </div>
+          <div class="sl-opt wide">
+            <label for="slBaseUrl">Endereço das imagens (URL da pasta onde você vai hospedá-las)</label>
+            <input type="text" class="sl-input" id="slBaseUrl" placeholder="https://seusite.com.br/wp-content/uploads/email/">
+            <small>E-mails precisam de endereço absoluto (https). Em branco, o HTML usa <code>images/</code> (só serve para testar no computador).</small>
+          </div>
+          <div class="sl-opt">
+            <label for="slTitle">Título (&lt;title&gt;)</label>
+            <input type="text" class="sl-input" id="slTitle" placeholder="Assunto do e-mail">
+          </div>
+          <div class="sl-opt">
+            <label for="slPreheader">Pré-cabeçalho (texto que aparece ao lado do assunto)</label>
+            <input type="text" class="sl-input" id="slPreheader" placeholder="Opcional">
+          </div>
+          <div class="sl-opt">
+            <label for="slFormat">Formato das imagens</label>
+            <div class="inline">
+              <select id="slFormat" class="au-select">
+                <option value="jpeg">JPG (recomendado)</option>
+                <option value="png">PNG</option>
+                <option value="webp">WebP (Outlook não abre)</option>
+              </select>
+              <span id="slQualityWrap" class="inline"><input type="range" id="slQuality" min="60" max="100" value="88"><span class="quality-value" id="slQualityVal">88</span></span>
+            </div>
+          </div>
+          <div class="sl-opt">
+            <label for="slRes">Resolução</label>
+            <select id="slRes" class="au-select">
+              <option value="orig">Alta (tamanho original, nítida em tela retina)</option>
+              <option value="email">Leve (reduzida à largura do e-mail)</option>
+            </select>
+          </div>
+          <div class="sl-opt">
+            <label for="slLayout">Layout</label>
+            <select id="slLayout" class="au-select">
+              <option value="fluid">Responsivo (encolhe no celular)</option>
+              <option value="fixed">Fixo (largura exata)</option>
+            </select>
+          </div>
+          <div class="sl-opt">
+            <span class="lbl">Cor de fundo do e-mail (fora da arte)</span>
+            <div class="inline"><input type="color" id="slBg" value="#ffffff"><small>Detectada no canto da arte.</small></div>
+          </div>
+          <div class="sl-opt wide">
+            <label class="seg"><input type="checkbox" id="slSolid" checked><span>Fatias de cor lisa viram célula colorida (menos imagens, sem risco de linha branca)</span></label>
+            <small>No layout responsivo, a altura dessas células não encolhe no celular, enquanto as imagens encolhem. Para fidelidade total ao desenho, desmarque.</small>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="spacer"></div>
+          <button class="btn-primary" id="slGenBtn">Gerar HTML</button>
+        </div>
+
+        <div class="sl-result" id="slResult" style="display:none;">
+          <div class="sl-stale" id="slStale" style="display:none;">As fatias ou as opções mudaram desde a última geração. Clique em “Gerar HTML” de novo.</div>
+          <div class="sl-stats" id="slStats"></div>
+          <ul class="sl-warns" id="slWarns"></ul>
+          <div class="sl-actions">
+            <button class="btn-primary" id="slZipBtn">Baixar tudo (.zip)</button>
+            <button class="secondary" id="slHtmlBtn">Baixar HTML</button>
+            <button class="secondary" id="slCopyBtn">Copiar HTML</button>
+          </div>
+          <div class="sl-preview-bar">
+            <strong>Pré-visualização</strong>
+            <label class="seg"><input type="radio" name="slDevice" value="desktop" checked><span>Computador</span></label>
+            <label class="seg"><input type="radio" name="slDevice" value="mobile"><span>Celular (375 px)</span></label>
+          </div>
+          <div class="sl-preview-wrap"><iframe class="sl-frame" id="slFrame" title="Pré-visualização do e-mail"
+              sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+          <details class="sl-details">
+            <summary>Ver o código</summary>
+            <textarea class="sl-code" id="slCode" readonly spellcheck="false"></textarea>
+          </details>
+        </div>
+      </div>
+    </div><!-- /sliceMode -->
 
     <footer>Processamento 100% local, no navegador. WebP via Canvas API; AVIF via encoder WASM (@jsquash/avif);
       PDF via pdf-lib / pdf.js; MP3 via LAME (lamejs); transcrição via Whisper (transformers.js), rodando no seu
@@ -3255,6 +3814,7 @@
         { key: 'contrast', btn: document.getElementById('tabContrast'), el: document.getElementById('contrastMode') },
         { key: 'pdf', btn: document.getElementById('tabPdf'), el: document.getElementById('pdfMode') },
         { key: 'audio', btn: document.getElementById('tabAudio'), el: document.getElementById('audioMode') },
+        { key: 'slice', btn: document.getElementById('tabSlice'), el: document.getElementById('sliceMode') },
       ];
       function show(key) {
         modes.forEach(function (m) {
@@ -5634,6 +6194,863 @@
         downloadBlob(content, 'audios-whatsapp.zip');
         zipBtn.textContent = 'Baixar tudo (.zip)';
         zipBtn.disabled = false;
+      });
+    })();
+  </script>
+  <script>
+    // ---------------------------------------------------------------------
+    // Modo Fatias — recorta a arte de um e-mail marketing em fatias, aplica
+    // links/alt e gera um HTML de tabelas à prova de cliente de e-mail.
+    //
+    // Por que não quebra (ao contrário do HTML de fatias do Photoshop):
+    //  - os cortes são sempre uma grade: linhas horizontais atravessam a arte
+    //    toda e as verticais valem só dentro de uma faixa. Não existe fatia
+    //    "sobrando", sobreposta nem rowspan/colspan — cada faixa vira uma
+    //    linha de tabela própria, com altura única.
+    //  - img sempre display:block, border:0, com width/height explícitos
+    //    (some o espaço de baseline que abre linhas brancas no Gmail/Outlook).
+    //  - faixas de cor lisa viram <td bgcolor> em vez de imagem.
+    //  - largura de exibição separada da resolução: arte 1200 px vira e-mail
+    //    de 600 px com as imagens em alta resolução (retina).
+    // IIFE própria, helpers duplicados, mesmo padrão dos outros modos.
+    // ---------------------------------------------------------------------
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const modeEl = $('sliceMode');
+      const dropPanel = $('slDropPanel');
+      const dropzone = $('slDropzone');
+      const fileInput = $('slFileInput');
+      const editor = $('slEditor');
+      const viewport = $('slViewport');
+      const stage = $('slStage');
+      const canvas = $('slCanvas');
+      const overlay = $('slOverlay');
+      const guide = $('slGuide');
+      const hint = $('slHint');
+      const info = $('slInfo');
+      const coord = $('slCoord');
+      const zoomSel = $('slZoom');
+      const undoBtn = $('slUndoBtn');
+      const suggestBtn = $('slSuggestBtn');
+      const clearBtn = $('slClearBtn');
+      const changeBtn = $('slChangeBtn');
+      const listPanel = $('slListPanel');
+      const listEl = $('slList');
+      const outPanel = $('slOutPanel');
+      const emailWInput = $('slEmailW');
+      const wHint = $('slWHint');
+      const prefixInput = $('slPrefix');
+      const baseUrlInput = $('slBaseUrl');
+      const titleInput = $('slTitle');
+      const preheaderInput = $('slPreheader');
+      const formatSel = $('slFormat');
+      const qualityInput = $('slQuality');
+      const qualityVal = $('slQualityVal');
+      const qualityWrap = $('slQualityWrap');
+      const resSel = $('slRes');
+      const layoutSel = $('slLayout');
+      const bgInput = $('slBg');
+      const solidChk = $('slSolid');
+      const genBtn = $('slGenBtn');
+      const resultEl = $('slResult');
+      const staleEl = $('slStale');
+      const statsEl = $('slStats');
+      const warnsEl = $('slWarns');
+      const zipBtn = $('slZipBtn');
+      const htmlBtn = $('slHtmlBtn');
+      const copyBtn = $('slCopyBtn');
+      const frame = $('slFrame');
+      const codeEl = $('slCode');
+      const toolRadios = Array.from(document.querySelectorAll('input[name="slTool"]'));
+      const deviceRadios = Array.from(document.querySelectorAll('input[name="slDevice"]'));
+
+      const MIN = 4;          // distância mínima (px da arte) entre dois cortes
+      const SOLID_TOL = 4;    // tolerância por canal para considerar "cor lisa" (ruído de JPEG)
+      const MIME = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+      const EXT = { jpeg: 'jpg', png: 'png', webp: 'webp' };
+      const HINTS = {
+        select: 'Clique numa fatia para selecioná-la. Arraste uma linha para ajustar (setas movem 1 px; Shift, 10 px). Duplo clique ou Delete remove o corte.',
+        h: 'Clique na arte para cortar na horizontal — a linha atravessa a imagem toda. Esc volta a selecionar.',
+        v: 'Clique dentro de uma faixa para cortar na vertical — o corte vale só nessa faixa. Esc volta a selecionar.',
+      };
+
+      // ---------- preferências ----------
+      const CFG_KEY = 'webp-em-massa:slice-cfg:v1';
+      const DEFAULT_CFG = { format: 'jpeg', quality: 88, res: 'orig', layout: 'fluid', solid: true, baseUrl: '' };
+      let cfg = loadCfg();
+      function loadCfg() {
+        try { return Object.assign({}, DEFAULT_CFG, JSON.parse(localStorage.getItem(CFG_KEY)) || {}); }
+        catch (e) { return Object.assign({}, DEFAULT_CFG); }
+      }
+      function saveCfg() {
+        try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) { /* modo privado */ }
+      }
+
+      // ---------- estado ----------
+      let img = null;      // { name, w, h, c (canvas com a arte), data (Uint8ClampedArray RGBA) }
+      let rows = [];       // [{ y, cells: [{ x, href, alt }] }] — linha i vai de rows[i].y até rows[i+1].y
+      let sel = null;      // { r, c }
+      let selLine = null;  // { t:'h', i } | { t:'v', r, j }
+      let tool = 'select';
+      let scale = 1;
+      let history = [];
+      let drag = null;
+      let gen = null;      // { html, files, urls, previewHtml }
+      let solidCache = new Map();
+      let lastNudge = { key: '', t: 0 };
+
+      // ---------- helpers ----------
+      const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const hex2 = (n) => n.toString(16).padStart(2, '0');
+      function slugify(str) {
+        return String(str).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+      function baseNameNoExt(name) {
+        const i = name.lastIndexOf('.');
+        return i > 0 ? name.slice(0, i) : name;
+      }
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      function fmtKB(bytes) {
+        return bytes < 1024 * 1024 ? (bytes / 1024).toFixed(bytes < 10240 ? 1 : 0) + ' KB' : (bytes / 1048576).toFixed(2) + ' MB';
+      }
+      function mk(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+
+      // ---------- geometria ----------
+      const rowY1 = (r) => (r + 1 < rows.length ? rows[r + 1].y : img.h);
+      const cellX1 = (r, c) => (c + 1 < rows[r].cells.length ? rows[r].cells[c + 1].x : img.w);
+      function rowAt(y) {
+        for (let r = rows.length - 1; r >= 0; r--) if (y >= rows[r].y) return r;
+        return 0;
+      }
+      function cellAtX(r, x) {
+        const cells = rows[r].cells;
+        for (let c = cells.length - 1; c >= 0; c--) if (x >= cells[c].x) return c;
+        return 0;
+      }
+      function allCells() {
+        const out = [];
+        let n = 0;
+        rows.forEach((row, r) => {
+          const y1 = rowY1(r);
+          row.cells.forEach((cell, c) => {
+            n++;
+            out.push({ n, r, c, cell, x0: cell.x, y0: row.y, x1: cellX1(r, c), y1 });
+          });
+        });
+        return out;
+      }
+      function newRows() { return [{ y: 0, cells: [{ x: 0, href: '', alt: '' }] }]; }
+
+      // ---------- cor lisa ----------
+      function regionStat(x0, y0, x1, y1) {
+        const key = x0 + ',' + y0 + ',' + x1 + ',' + y1;
+        let st = solidCache.get(key);
+        if (st) return st;
+        const d = img.data, w = img.w;
+        const o = (y0 * w + x0) * 4;
+        const r0 = d[o], g0 = d[o + 1], b0 = d[o + 2];
+        let ok = d[o + 3] >= 250;
+        let sr = 0, sg = 0, sb = 0, n = 0;
+        for (let y = y0; ok && y < y1; y++) {
+          let i = (y * w + x0) * 4;
+          for (let x = x0; x < x1; x++, i += 4) {
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            if (Math.abs(r - r0) > SOLID_TOL || Math.abs(g - g0) > SOLID_TOL || Math.abs(b - b0) > SOLID_TOL || d[i + 3] < 250) { ok = false; break; }
+            sr += r; sg += g; sb += b; n++;
+          }
+        }
+        st = ok && n ? { solid: true, color: '#' + hex2(Math.round(sr / n)) + hex2(Math.round(sg / n)) + hex2(Math.round(sb / n)) } : { solid: false };
+        solidCache.set(key, st);
+        return st;
+      }
+      // A fatia vira <td bgcolor> se for lisa, a opção estiver ligada e não tiver link.
+      function solidOf(k) {
+        if (!solidChk.checked || k.cell.href.trim()) return null;
+        const st = regionStat(k.x0, k.y0, k.x1, k.y1);
+        return st.solid ? st.color : null;
+      }
+
+      // ---------- operações nos cortes ----------
+      function pushHistory() {
+        history.push(JSON.stringify(rows));
+        if (history.length > 100) history.shift();
+        undoBtn.disabled = false;
+      }
+      function undo() {
+        if (!history.length) return;
+        rows = JSON.parse(history.pop());
+        sel = null; selLine = null;
+        undoBtn.disabled = !history.length;
+        refreshAll();
+      }
+      function flash(msg) {
+        hint.textContent = msg;
+        clearTimeout(flash.t);
+        flash.t = setTimeout(() => { hint.textContent = HINTS[tool]; }, 2600);
+      }
+      function addH(y) {
+        y = Math.round(y);
+        const r = rowAt(y);
+        if (y - rows[r].y < MIN || rowY1(r) - y < MIN) { flash('Corte muito perto de outro — deixe pelo menos ' + MIN + ' px de distância.'); return false; }
+        pushHistory();
+        rows.splice(r + 1, 0, { y, cells: rows[r].cells.map((c) => ({ x: c.x, href: c.href, alt: '' })) });
+        selLine = { t: 'h', i: r + 1 }; sel = null;
+        refreshAll();
+        return true;
+      }
+      function addV(r, x) {
+        x = Math.round(x);
+        const cells = rows[r].cells;
+        const c = cellAtX(r, x);
+        if (x - cells[c].x < MIN || cellX1(r, c) - x < MIN) { flash('Corte muito perto de outro — deixe pelo menos ' + MIN + ' px de distância.'); return false; }
+        pushHistory();
+        cells.splice(c + 1, 0, { x, href: cells[c].href, alt: '' });
+        selLine = { t: 'v', r, j: c + 1 }; sel = null;
+        refreshAll();
+        return true;
+      }
+      const clampH = (i, y) => clamp(Math.round(y), rows[i - 1].y + MIN, rowY1(i) - MIN);
+      const clampV = (r, j, x) => clamp(Math.round(x), rows[r].cells[j - 1].x + MIN, cellX1(r, j) - MIN);
+      function lineValue(l) { return l.t === 'h' ? rows[l.i].y : rows[l.r].cells[l.j].x; }
+      function setLine(l, v) {
+        if (l.t === 'h') rows[l.i].y = clampH(l.i, v);
+        else rows[l.r].cells[l.j].x = clampV(l.r, l.j, v);
+      }
+      function removeLine(l) {
+        pushHistory();
+        if (l.t === 'h') rows.splice(l.i, 1);
+        else rows[l.r].cells.splice(l.j, 1);
+        selLine = null; sel = null;
+        refreshAll();
+      }
+
+      // Sugere cortes nas bordas de faixas de cor lisa (>= 8 px) que cruzam a arte inteira.
+      function suggestCuts() {
+        const { w, h, data: d } = img;
+        const uni = new Uint8Array(h);
+        const col = new Array(h);
+        for (let y = 0; y < h; y++) {
+          const o = y * w * 4;
+          const r0 = d[o], g0 = d[o + 1], b0 = d[o + 2];
+          let ok = d[o + 3] >= 250;
+          for (let x = 1, i = o + 4; ok && x < w; x++, i += 4) {
+            if (Math.abs(d[i] - r0) > SOLID_TOL || Math.abs(d[i + 1] - g0) > SOLID_TOL || Math.abs(d[i + 2] - b0) > SOLID_TOL || d[i + 3] < 250) ok = false;
+          }
+          uni[y] = ok ? 1 : 0;
+          col[y] = [r0, g0, b0];
+        }
+        const same = (a, b) => Math.abs(a[0] - b[0]) <= SOLID_TOL && Math.abs(a[1] - b[1]) <= SOLID_TOL && Math.abs(a[2] - b[2]) <= SOLID_TOL;
+        const cuts = [];
+        for (let y = 0; y < h;) {
+          if (!uni[y]) { y++; continue; }
+          const start = y;
+          while (y + 1 < h && uni[y + 1] && same(col[y + 1], col[start])) y++;
+          const end = y + 1;
+          if (end - start >= 8) {
+            if (start > 0) cuts.push(start);
+            if (end < h) cuts.push(end);
+          }
+          y = end;
+        }
+        let added = 0;
+        const before = JSON.stringify(rows);
+        cuts.forEach((y) => {
+          const r = rowAt(y);
+          if (y - rows[r].y < MIN || rowY1(r) - y < MIN) return;
+          rows.splice(r + 1, 0, { y, cells: rows[r].cells.map((c) => ({ x: c.x, href: c.href, alt: '' })) });
+          added++;
+        });
+        if (!added) { flash('Não achei faixas de cor lisa para cortar. Use o corte horizontal (H).'); return; }
+        history.push(before);
+        undoBtn.disabled = false;
+        sel = null; selLine = null;
+        refreshAll();
+        flash(added + (added === 1 ? ' corte sugerido' : ' cortes sugeridos') + ' — confira, ajuste e adicione os cortes verticais onde houver colunas.');
+      }
+
+      // ---------- render ----------
+      function setTool(t) {
+        tool = t;
+        toolRadios.forEach((r) => { r.checked = r.value === t; });
+        stage.classList.toggle('tool-h', t === 'h');
+        stage.classList.toggle('tool-v', t === 'v');
+        guide.style.display = 'none';
+        hint.textContent = HINTS[t];
+      }
+      function fit() {
+        if (!img || !viewport.clientWidth) return;
+        const z = zoomSel.value;
+        scale = z === 'fit' ? Math.min(1, (viewport.clientWidth - 2) / img.w) : parseFloat(z);
+        stage.style.width = Math.round(img.w * scale) + 'px';
+        stage.style.height = Math.round(img.h * scale) + 'px';
+        renderOverlay();
+      }
+      function renderOverlay() {
+        if (!img) return;
+        const frag = document.createDocumentFragment();
+        allCells().forEach((k) => {
+          const isSel = sel && sel.r === k.r && sel.c === k.c;
+          const solid = solidOf(k);
+          const d = mk('div', 'sl-cell' + (isSel ? ' sel' : ''));
+          d.style.left = k.x0 * scale + 'px';
+          d.style.top = k.y0 * scale + 'px';
+          d.style.width = (k.x1 - k.x0) * scale + 'px';
+          d.style.height = (k.y1 - k.y0) * scale + 'px';
+          const b = mk('span', 'sl-badge' + (solid ? ' solid' : (k.cell.alt.trim() ? '' : ' noalt')),
+            String(k.n).padStart(2, '0') + (k.cell.href.trim() ? ' ↗' : '') + (solid ? ' cor' : ''));
+          d.appendChild(b);
+          frag.appendChild(d);
+        });
+        rows.forEach((row, i) => {
+          if (!i) return;
+          const l = mk('div', 'sl-line h' + (selLine && selLine.t === 'h' && selLine.i === i ? ' sel' : ''));
+          l.style.top = row.y * scale + 'px';
+          l.dataset.t = 'h'; l.dataset.i = i;
+          frag.appendChild(l);
+        });
+        rows.forEach((row, r) => {
+          const y0 = row.y, y1 = rowY1(r);
+          row.cells.forEach((cell, j) => {
+            if (!j) return;
+            const l = mk('div', 'sl-line v' + (selLine && selLine.t === 'v' && selLine.r === r && selLine.j === j ? ' sel' : ''));
+            l.style.left = cell.x * scale + 'px';
+            l.style.top = y0 * scale + 'px';
+            l.style.height = (y1 - y0) * scale + 'px';
+            l.dataset.t = 'v'; l.dataset.r = r; l.dataset.j = j;
+            frag.appendChild(l);
+          });
+        });
+        overlay.replaceChildren(frag);
+      }
+
+      function itemMeta(k, item) {
+        const W = getEmailW();
+        const f = W / img.w;
+        const dw = Math.max(1, Math.round(k.x1 * f) - Math.round(k.x0 * f));
+        const dh = Math.max(1, Math.round(k.y1 * f) - Math.round(k.y0 * f));
+        const solid = solidOf(k);
+        const meta = item.querySelector('.sl-meta');
+        meta.replaceChildren();
+        const b = mk('b', null, String(k.n).padStart(2, '0'));
+        meta.append(b, ' · ' + (k.x1 - k.x0) + '×' + (k.y1 - k.y0) + ' px  →  ' + dw + '×' + dh + ' no e-mail');
+        if (solid) {
+          const tag = mk('span', 'sl-tag');
+          const sw = mk('i'); sw.style.background = solid;
+          tag.append(sw, 'cor lisa ' + solid + ' · sem imagem');
+          meta.appendChild(tag);
+        }
+        const alt = item.querySelector('.sl-alt');
+        alt.disabled = !!solid;
+        alt.placeholder = solid ? '—' : 'Texto alternativo (alt) — descreva o que a imagem diz';
+        item.querySelector('.sl-href').placeholder = solid ? 'Link (vira imagem em vez de cor lisa)' : 'Link — https://…';
+      }
+      function renderList() {
+        listEl.replaceChildren();
+        allCells().forEach((k) => {
+          const item = mk('div', 'sl-item' + (sel && sel.r === k.r && sel.c === k.c ? ' sel' : ''));
+          item.dataset.r = k.r; item.dataset.c = k.c;
+          const th = mk('div', 'sl-thumb');
+          const cv = document.createElement('canvas');
+          const tw = Math.min(140, k.x1 - k.x0);
+          const thh = Math.max(1, Math.round(tw * (k.y1 - k.y0) / (k.x1 - k.x0)));
+          cv.width = tw; cv.height = thh;
+          const ctx = cv.getContext('2d');
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img.c, k.x0, k.y0, k.x1 - k.x0, k.y1 - k.y0, 0, 0, tw, thh);
+          th.appendChild(cv);
+          const body = mk('div', 'sl-body');
+          body.appendChild(mk('div', 'sl-meta'));
+          const fields = mk('div', 'sl-fields');
+          const alt = mk('input', 'sl-input sl-alt');
+          alt.type = 'text'; alt.value = k.cell.alt;
+          const href = mk('input', 'sl-input sl-href');
+          href.type = 'text'; href.value = k.cell.href;
+          fields.append(alt, href);
+          body.appendChild(fields);
+          item.append(th, body);
+          itemMeta(k, item);
+          th.addEventListener('click', () => selectCell(k.r, k.c, false));
+          item.addEventListener('focusin', () => { if (!sel || sel.r !== k.r || sel.c !== k.c) selectCell(k.r, k.c, false); });
+          alt.addEventListener('input', () => {
+            rows[k.r].cells[k.c].alt = alt.value;
+            renderOverlay(); invalidate();
+          });
+          href.addEventListener('input', () => {
+            rows[k.r].cells[k.c].href = href.value;
+            itemMeta(k, item); renderOverlay(); invalidate();
+          });
+          listEl.appendChild(item);
+        });
+      }
+      function selectCell(r, c, scroll) {
+        sel = { r, c }; selLine = null;
+        renderOverlay();
+        listEl.querySelectorAll('.sl-item').forEach((it) => {
+          const on = +it.dataset.r === r && +it.dataset.c === c;
+          it.classList.toggle('sel', on);
+          if (on && scroll) it.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+      }
+      function refreshAll() {
+        renderOverlay();
+        renderList();
+        const n = allCells().length;
+        info.textContent = img.name + ' · ' + img.w + '×' + img.h + ' px · ' + n + (n === 1 ? ' fatia' : ' fatias');
+        invalidate();
+      }
+      function invalidate() {
+        if (gen) staleEl.style.display = '';
+      }
+      function updateWHint() {
+        const W = getEmailW();
+        wHint.textContent = img ? 'Arte de ' + img.w + ' px → ' + W + ' px no e-mail' + (img.w >= W * 1.9 ? ' (retina 2×)' : '') : '';
+      }
+      function getEmailW() {
+        return clamp(parseInt(emailWInput.value, 10) || (img ? img.w : 600), 100, 2000);
+      }
+
+      // ---------- carregar imagem ----------
+      async function loadFile(file) {
+        if (!file || !/^image\//.test(file.type)) { flash('Escolha um arquivo de imagem (JPG, PNG, WebP…).'); return; }
+        const url = URL.createObjectURL(file);
+        const el = new Image();
+        el.src = url;
+        try { await el.decode(); } catch (e) { URL.revokeObjectURL(url); alert('Não consegui abrir essa imagem.'); return; }
+        const w = el.naturalWidth, h = el.naturalHeight;
+        if (w * h > 120e6) { URL.revokeObjectURL(url); alert('Imagem grande demais (' + w + '×' + h + ' px).'); return; }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(el, 0, 0);
+        URL.revokeObjectURL(url);
+        let data;
+        try { data = ctx.getImageData(0, 0, w, h).data; } catch (e) { alert('Não consegui ler os pixels da imagem.'); return; }
+        img = { name: file.name, w, h, c, data };
+        solidCache = new Map();
+        rows = newRows(); history = []; sel = null; selLine = null;
+        undoBtn.disabled = true;
+        freeGen();
+
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(c, 0, 0);
+
+        // padrões a partir da arte
+        emailWInput.value = w >= 1000 ? Math.round(w / 2) : w;
+        prefixInput.value = slugify(baseNameNoExt(file.name)) || 'email';
+        titleInput.value = '';
+        bgInput.value = '#' + hex2(data[0]) + hex2(data[1]) + hex2(data[2]);
+
+        dropPanel.style.display = 'none';
+        editor.style.display = '';
+        listPanel.style.display = '';
+        outPanel.style.display = '';
+        setTool('select');
+        fit();
+        refreshAll();
+        updateWHint();
+        staleEl.style.display = 'none';
+      }
+
+      // ---------- interação no palco ----------
+      function pos(e) {
+        const r = stage.getBoundingClientRect();
+        return { x: clamp((e.clientX - r.left) / scale, 0, img.w), y: clamp((e.clientY - r.top) / scale, 0, img.h) };
+      }
+      stage.addEventListener('pointerdown', (e) => {
+        if (!img || e.button !== 0) return;
+        stage.focus({ preventScroll: true });
+        const lineEl = e.target.closest && e.target.closest('.sl-line');
+        if (lineEl) {
+          e.preventDefault();
+          selLine = lineEl.dataset.t === 'h' ? { t: 'h', i: +lineEl.dataset.i } : { t: 'v', r: +lineEl.dataset.r, j: +lineEl.dataset.j };
+          sel = null;
+          drag = { moved: false };
+          try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ponteiro sintético */ }
+          renderOverlay();
+          return;
+        }
+        const p = pos(e);
+        if (tool === 'h') addH(p.y);
+        else if (tool === 'v') addV(rowAt(Math.min(p.y, img.h - 1)), p.x);
+        else {
+          const r = rowAt(Math.min(p.y, img.h - 1));
+          selectCell(r, cellAtX(r, Math.min(p.x, img.w - 1)), true);
+        }
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!img) return;
+        const p = pos(e);
+        coord.textContent = 'x ' + Math.round(p.x) + ' · y ' + Math.round(p.y);
+        if (drag && selLine) {
+          const cur = lineValue(selLine);
+          const target = selLine.t === 'h'
+            ? clampH(selLine.i, p.y)
+            : clampV(selLine.r, selLine.j, p.x);
+          if (target !== cur) {
+            if (!drag.moved) { pushHistory(); drag.moved = true; }
+            setLine(selLine, target);
+            renderOverlay();
+          }
+          return;
+        }
+        if (tool === 'h') {
+          guide.style.cssText = 'display:block;left:0;width:100%;height:1px;top:' + Math.round(p.y) * scale + 'px';
+        } else if (tool === 'v') {
+          const r = rowAt(Math.min(p.y, img.h - 1));
+          guide.style.cssText = 'display:block;width:1px;left:' + Math.round(p.x) * scale + 'px;top:' + rows[r].y * scale + 'px;height:' + (rowY1(r) - rows[r].y) * scale + 'px';
+        }
+      });
+      stage.addEventListener('pointerleave', () => { guide.style.display = 'none'; coord.textContent = ''; });
+      function endDrag(e) {
+        if (!drag) return;
+        try { stage.releasePointerCapture(e.pointerId); } catch (err) { /* já solto */ }
+        const moved = drag.moved;
+        drag = null;
+        if (moved) { renderList(); invalidate(); }
+      }
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('dblclick', (e) => {
+        const lineEl = e.target.closest && e.target.closest('.sl-line');
+        if (lineEl && selLine) removeLine(selLine);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!img || modeEl.style.display === 'none') return;
+        const tg = e.target;
+        if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+        const k = e.key.toLowerCase();
+        if ((e.metaKey || e.ctrlKey) && k === 'z') { e.preventDefault(); undo(); return; }
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (k === 'h') setTool('h');
+        else if (k === 'v') setTool('v');
+        else if (k === 's' || k === 'escape') setTool('select');
+        else if (selLine) {
+          if (k === 'delete' || k === 'backspace') { e.preventDefault(); removeLine(selLine); return; }
+          const step = e.shiftKey ? 10 : 1;
+          let delta = 0;
+          if (selLine.t === 'h') delta = k === 'arrowup' ? -step : k === 'arrowdown' ? step : 0;
+          else delta = k === 'arrowleft' ? -step : k === 'arrowright' ? step : 0;
+          if (!delta) return;
+          e.preventDefault();
+          const id = JSON.stringify(selLine);
+          const now = Date.now();
+          const cur = lineValue(selLine);
+          const target = selLine.t === 'h' ? clampH(selLine.i, cur + delta) : clampV(selLine.r, selLine.j, cur + delta);
+          if (target === cur) return;
+          if (lastNudge.key !== id || now - lastNudge.t > 700) pushHistory();
+          lastNudge = { key: id, t: now };
+          setLine(selLine, target);
+          renderOverlay();
+          clearTimeout(endDrag.t);
+          endDrag.t = setTimeout(() => { renderList(); invalidate(); }, 250);
+        }
+      });
+
+      // ---------- barra de ferramentas ----------
+      toolRadios.forEach((r) => r.addEventListener('change', () => { if (r.checked) setTool(r.value); }));
+      zoomSel.addEventListener('change', fit);
+      let resizeT;
+      window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(fit, 120); });
+      undoBtn.addEventListener('click', undo);
+      suggestBtn.addEventListener('click', () => img && suggestCuts());
+      clearBtn.addEventListener('click', () => {
+        if (!img || (rows.length === 1 && rows[0].cells.length === 1)) return;
+        pushHistory();
+        rows = newRows(); sel = null; selLine = null;
+        refreshAll();
+      });
+      changeBtn.addEventListener('click', () => fileInput.click());
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('click', (e) => e.stopPropagation());
+      fileInput.addEventListener('change', () => { if (fileInput.files[0]) loadFile(fileInput.files[0]); fileInput.value = ''; });
+      ['dragenter', 'dragover'].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add('drag'); }));
+      ['dragleave', 'drop'].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove('drag'); }));
+      dropzone.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
+      document.addEventListener('paste', (e) => {
+        if (modeEl.style.display === 'none') return;
+        const f = Array.from(e.clipboardData && e.clipboardData.files || []).find((x) => /^image\//.test(x.type));
+        if (f) { e.preventDefault(); loadFile(f); }
+      });
+
+      // ---------- opções ----------
+      function syncOptsFromCfg() {
+        formatSel.value = cfg.format;
+        qualityInput.value = cfg.quality; qualityVal.textContent = cfg.quality;
+        resSel.value = cfg.res;
+        layoutSel.value = cfg.layout;
+        solidChk.checked = !!cfg.solid;
+        baseUrlInput.value = cfg.baseUrl;
+        qualityWrap.style.display = formatSel.value === 'png' ? 'none' : '';
+      }
+      syncOptsFromCfg();
+      formatSel.addEventListener('change', () => { cfg.format = formatSel.value; qualityWrap.style.display = cfg.format === 'png' ? 'none' : ''; saveCfg(); invalidate(); });
+      qualityInput.addEventListener('input', () => { cfg.quality = +qualityInput.value; qualityVal.textContent = qualityInput.value; saveCfg(); invalidate(); });
+      resSel.addEventListener('change', () => { cfg.res = resSel.value; saveCfg(); invalidate(); });
+      layoutSel.addEventListener('change', () => { cfg.layout = layoutSel.value; saveCfg(); invalidate(); });
+      solidChk.addEventListener('change', () => { cfg.solid = solidChk.checked; saveCfg(); if (img) refreshAll(); });
+      baseUrlInput.addEventListener('input', () => { cfg.baseUrl = baseUrlInput.value.trim(); saveCfg(); invalidate(); });
+      emailWInput.addEventListener('input', () => { updateWHint(); if (img) { renderList(); } invalidate(); });
+      [prefixInput, titleInput, preheaderInput, bgInput].forEach((el) => el.addEventListener('input', invalidate));
+
+      // ---------- geração ----------
+      function freeGen() {
+        if (gen) gen.urls.forEach((u) => URL.revokeObjectURL(u));
+        gen = null;
+        resultEl.style.display = 'none';
+        staleEl.style.display = 'none';
+        frame.srcdoc = '';
+      }
+      function cleanHref(h) {
+        h = h.trim();
+        if (!h || /^\s*(javascript|data|vbscript):/i.test(h)) return '';
+        if (/^[a-z][a-z0-9+.-]*:/i.test(h) || /^[#{\[*%<$]/.test(h)) return h;
+        if (/^[\w-]+(\.[\w-]+)+(\/|$|\?|#)/.test(h)) return 'https://' + h;
+        return h;
+      }
+      function renderSlice(k, ow, oh, fmt, quality, bg) {
+        const c = document.createElement('canvas');
+        c.width = ow; c.height = oh;
+        const ctx = c.getContext('2d');
+        if (fmt === 'jpeg') { ctx.fillStyle = bg; ctx.fillRect(0, 0, ow, oh); }
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img.c, k.x0, k.y0, k.x1 - k.x0, k.y1 - k.y0, 0, 0, ow, oh);
+        return new Promise((res) => c.toBlob(res, MIME[fmt], quality));
+      }
+
+      function imgTag(c, o) {
+        const base = 'display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.3;color:#444444;';
+        const style = o.fluid ? base + 'width:100%;max-width:' + c.dw + 'px;height:auto;' : base;
+        const t = '<img src="' + esc(o.srcFor(c.file)) + '" width="' + c.dw + '" height="' + c.dh + '" alt="' + esc(c.alt) + '" border="0" style="' + style + '">';
+        const href = cleanHref(c.href);
+        return href ? '<a href="' + esc(href) + '" target="_blank" style="display:block;text-decoration:none;">' + t + '</a>' : t;
+      }
+      function cellTd(c, o, multi) {
+        let style = 'padding:0;';
+        if (multi && o.fluid) style += 'width:' + (Math.round(c.dw / o.W * 10000) / 100) + '%;';
+        if (c.kind === 'solid') {
+          style += 'height:' + c.dh + 'px;background-color:' + c.color + ';font-size:1px;line-height:1px;mso-line-height-rule:exactly;';
+          return '<td width="' + c.dw + '" height="' + c.dh + '" bgcolor="' + c.color + '" valign="top" style="' + style + '">&nbsp;</td>';
+        }
+        // sem espaço nem quebra de linha dentro do <td>: é isso que evita a "linha branca" sob a imagem
+        return '<td width="' + c.dw + '" valign="top" style="' + style + '">' + imgTag(c, o) + '</td>';
+      }
+      function buildHtml(plan, o) {
+        const W = o.W, bg = o.bg;
+        const L = [];
+        L.push('<!DOCTYPE html>');
+        L.push('<html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">');
+        L.push('<head>');
+        L.push('  <meta charset="utf-8">');
+        L.push('  <meta name="viewport" content="width=device-width, initial-scale=1">');
+        L.push('  <meta http-equiv="X-UA-Compatible" content="IE=edge">');
+        L.push('  <meta name="x-apple-disable-message-reformatting">');
+        L.push('  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">');
+        L.push('  <meta name="color-scheme" content="light">');
+        L.push('  <meta name="supported-color-schemes" content="light">');
+        L.push('  <title>' + esc(o.title) + '</title>');
+        L.push('  <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->');
+        L.push('  <style>');
+        L.push('    body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }');
+        L.push('    table, td { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }');
+        L.push('    img { border: 0; display: block; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }');
+        L.push('    a { text-decoration: none; }');
+        L.push('  </style>');
+        L.push('</head>');
+        L.push('<body style="margin:0;padding:0;background-color:' + bg + ';">');
+        if (o.pre) {
+          L.push('  <div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:' + bg + ';mso-hide:all;">' + esc(o.pre) + '&nbsp;&zwnj;'.repeat(40) + '</div>');
+        }
+        L.push('  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + bg + '" style="background-color:' + bg + ';">');
+        L.push('    <tr>');
+        L.push('      <td align="center" style="padding:0;">');
+        L.push('        <!--[if mso]><table role="presentation" width="' + W + '" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->');
+        L.push('        <table role="presentation" width="' + W + '" align="center" cellpadding="0" cellspacing="0" border="0" style="' + (o.fluid ? 'width:100%;max-width:' + W + 'px;' : 'width:' + W + 'px;') + '">');
+        plan.forEach((row) => {
+          if (row.cells.length === 1) {
+            const c = row.cells[0];
+            L.push('          <!-- ' + String(c.n).padStart(2, '0') + ' -->');
+            L.push('          <tr>' + cellTd(c, o, false) + '</tr>');
+          } else {
+            L.push('          <tr>');
+            L.push('            <td style="padding:0;">');
+            L.push('              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">');
+            L.push('                <tr>');
+            row.cells.forEach((c) => {
+              L.push('                  <!-- ' + String(c.n).padStart(2, '0') + ' -->');
+              L.push('                  ' + cellTd(c, o, true));
+            });
+            L.push('                </tr>');
+            L.push('              </table>');
+            L.push('            </td>');
+            L.push('          </tr>');
+          }
+        });
+        L.push('        </table>');
+        L.push('        <!--[if mso]></td></tr></table><![endif]-->');
+        L.push('      </td>');
+        L.push('    </tr>');
+        L.push('  </table>');
+        L.push('</body>');
+        L.push('</html>');
+        return L.join('\n') + '\n';
+      }
+
+      async function generate() {
+        if (!img) return;
+        genBtn.disabled = true;
+        const label = genBtn.textContent;
+        try {
+          freeGen();
+          const fmt = formatSel.value;
+          const q = cfg.quality / 100;
+          const W = getEmailW();
+          const f = W / img.w;
+          const cells = allCells();
+          const pad = cells.length >= 100 ? 3 : 2;
+          const prefix = slugify(prefixInput.value) || 'email';
+          const bg = /^#[0-9a-f]{6}$/i.test(bgInput.value) ? bgInput.value.toLowerCase() : '#ffffff';
+          const baseRaw = baseUrlInput.value.trim();
+          const finalBase = baseRaw ? baseRaw.replace(/\/?$/, '/') : 'images/';
+          const fluid = layoutSel.value === 'fluid';
+          const files = [];
+          const plan = [];
+          let idx = 0;
+          for (let r = 0; r < rows.length; r++) {
+            const y0 = rows[r].y, y1 = rowY1(r);
+            const dh = Math.max(1, Math.round(y1 * f) - Math.round(y0 * f));
+            const prow = { cells: [] };
+            for (let c = 0; c < rows[r].cells.length; c++) {
+              const k = cells[idx++];
+              const dw = Math.max(1, Math.round(k.x1 * f) - Math.round(k.x0 * f));
+              const solid = solidOf(k);
+              if (solid) {
+                prow.cells.push({ n: k.n, kind: 'solid', dw, dh, color: solid });
+                continue;
+              }
+              const full = resSel.value === 'orig';
+              const ow = full ? k.x1 - k.x0 : dw, oh = full ? k.y1 - k.y0 : dh;
+              const blob = await renderSlice(k, ow, oh, fmt, q, bg);
+              if (!blob) throw new Error('Este navegador não gera ' + fmt.toUpperCase() + '. Escolha JPG ou PNG.');
+              const name = prefix + '_' + String(k.n).padStart(pad, '0') + '.' + EXT[fmt];
+              const file = { name, blob, url: URL.createObjectURL(blob) };
+              files.push(file);
+              prow.cells.push({ n: k.n, kind: 'img', dw, dh, file, alt: k.cell.alt.trim(), href: k.cell.href });
+            }
+            plan.push(prow);
+          }
+          const title = titleInput.value.trim() || prefix;
+          const opts = { W, bg, title, pre: preheaderInput.value.trim(), fluid };
+          const html = buildHtml(plan, Object.assign({ srcFor: (file) => finalBase + file.name }, opts));
+          const previewHtml = buildHtml(plan, Object.assign({ srcFor: (file) => file.url }, opts));
+          gen = { html, files, urls: files.map((x) => x.url), prefix, plan };
+          showResult(plan, files, html, previewHtml, baseRaw, fmt);
+        } catch (err) {
+          alert(err.message || String(err));
+        } finally {
+          genBtn.disabled = false;
+          genBtn.textContent = label;
+        }
+      }
+
+      function showResult(plan, files, html, previewHtml, baseRaw, fmt) {
+        const htmlBytes = new Blob([html]).size;
+        const imgBytes = files.reduce((s, f) => s + f.blob.size, 0);
+        let solids = 0, noAlt = 0, noLink = 0, cellsN = 0;
+        plan.forEach((r) => r.cells.forEach((c) => {
+          cellsN++;
+          if (c.kind === 'solid') solids++;
+          else { if (!c.alt) noAlt++; if (!cleanHref(c.href)) noLink++; }
+        }));
+        statsEl.replaceChildren();
+        [[cellsN, 'fatias'], [files.length, 'imagens'], [solids, 'cor lisa'], [fmtKB(htmlBytes), 'HTML'], [fmtKB(imgBytes), 'imagens (total)']].forEach(([n, l]) => {
+          const s = mk('div', 'stat');
+          s.append(mk('span', 'n', String(n)), mk('span', 'l', l));
+          statsEl.appendChild(s);
+        });
+        const warns = [];
+        if (!baseRaw) warns.push('Sem endereço das imagens: o HTML aponta para “images/…”. Hospede a pasta images/ e informe a URL acima antes de enviar o e-mail.');
+        else if (!/^https:\/\//i.test(baseRaw)) warns.push('O endereço das imagens deveria começar com https:// — Gmail e outros clientes bloqueiam imagens sem HTTPS.');
+        if (noAlt) warns.push(noAlt + (noAlt === 1 ? ' imagem está' : ' imagens estão') + ' sem texto alternativo. Com as imagens bloqueadas (comum no Outlook), o leitor vê um quadro vazio.');
+        if (htmlBytes > 100 * 1024) warns.push('O HTML passa de 100 KB: o Gmail corta o e-mail e esconde o final atrás de “Ver mensagem inteira”.');
+        if (imgBytes > 1.5 * 1024 * 1024) warns.push('As imagens somam ' + fmtKB(imgBytes) + '. Em conexão móvel isso demora — considere qualidade menor ou resolução “Leve”.');
+        if (fmt === 'webp') warns.push('WebP não abre no Outlook para Windows nem em vários apps de e-mail. Prefira JPG ou PNG.');
+        if (!files.length) warns.push('Nenhuma fatia virou imagem — a arte inteira é de cor lisa.');
+        if (!warns.length) warns.push('ok');
+        warnsEl.replaceChildren();
+        warns.forEach((w) => {
+          const li = mk('li', w === 'ok' ? 'ok' : '', w === 'ok' ? 'Tudo certo: endereço absoluto, texto alternativo em todas as imagens e peso dentro do limite.' : w);
+          warnsEl.appendChild(li);
+        });
+        codeEl.value = html;
+        resultEl.style.display = '';
+        staleEl.style.display = 'none';
+        frame.onload = sizeFrame;
+        frame.srcdoc = previewHtml;
+        applyDevice();
+      }
+      function sizeFrame() {
+        try {
+          const d = frame.contentDocument;
+          if (d && d.documentElement) frame.style.height = Math.max(200, d.documentElement.scrollHeight) + 'px';
+        } catch (e) { /* sandbox */ }
+      }
+      function applyDevice() {
+        const mobile = deviceRadios.find((r) => r.checked).value === 'mobile';
+        frame.style.width = mobile ? '375px' : '100%';
+        frame.style.maxWidth = '100%';
+        setTimeout(sizeFrame, 80);
+      }
+      deviceRadios.forEach((r) => r.addEventListener('change', applyDevice));
+
+      genBtn.addEventListener('click', generate);
+      htmlBtn.addEventListener('click', () => {
+        if (gen) downloadBlob(new Blob([gen.html], { type: 'text/html;charset=utf-8' }), gen.prefix + '.html');
+      });
+      copyBtn.addEventListener('click', async () => {
+        if (!gen) return;
+        const old = copyBtn.textContent;
+        try {
+          await navigator.clipboard.writeText(gen.html);
+        } catch (e) {
+          codeEl.select();
+          document.execCommand('copy');
+        }
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(() => { copyBtn.textContent = old; }, 1500);
+      });
+      zipBtn.addEventListener('click', async () => {
+        if (!gen) return;
+        zipBtn.disabled = true;
+        const old = zipBtn.textContent;
+        zipBtn.textContent = 'Compactando…';
+        try {
+          const zip = new JSZip();
+          zip.file('index.html', gen.html);
+          const folder = zip.folder('images');
+          gen.files.forEach((f) => folder.file(f.name, f.blob));
+          downloadBlob(await zip.generateAsync({ type: 'blob' }), gen.prefix + '.zip');
+        } finally {
+          zipBtn.textContent = old;
+          zipBtn.disabled = false;
+        }
       });
     })();
   </script>
